@@ -1,0 +1,339 @@
+import React, { useState } from 'react';
+import { 
+  BarChart3, 
+  AlertTriangle, 
+  Wind, 
+  Droplets, 
+  Zap, 
+  ShieldCheck, 
+  MapPin, 
+  ArrowUpRight,
+  TrendingUp,
+  Info,
+  User,
+  ChevronRight,
+  Download
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('summary');
+  const [selectedStatus, setSelectedStatus] = useState(null);
+
+  // ব্যবহারকারীর সঠিক তথ্য (Md. Mahbubuzzaman, Manager, PKSF)
+  const userProfile = {
+    name: "Md. Mahbubuzzaman",
+    designation: "Manager",
+    organization: "PKSF",
+    specialty: "Sustainability & Climate Risk Expert"
+  };
+
+  // ডামি ডেটা: Physical Risks (অপরিবর্তিত)
+  const physicalRisks = [
+    { name: 'বন্যা (Flood)', level: 85, color: 'bg-blue-500', icon: <Droplets className="w-4 h-4" /> },
+    { name: 'ঘূর্ণিঝড় (Cyclone)', level: 65, color: 'bg-cyan-500', icon: <Wind className="w-4 h-4" /> },
+    { name: 'লবণাক্ততা (Salinity)', level: 45, color: 'bg-teal-500', icon: <Info className="w-4 h-4" /> },
+    { name: 'খরা (Drought)', level: 30, color: 'bg-orange-500', icon: <AlertTriangle className="w-4 h-4" /> },
+  ];
+
+  // ডামি ডেটা: Transition Risks (অপরিবর্তিত)
+  const transitionRisks = [
+    { category: 'Policy', risk: 'কার্বন ট্যাক্স ইমপ্যাক্ট', impact: 'High', probability: 'Medium' },
+    { category: 'Technology', risk: 'সোলার ট্রানজিশন কস্ট', impact: 'Medium', probability: 'High' },
+    { category: 'Market', risk: 'গ্রিন ফাইন্যান্স ডিমান্ড', impact: 'High', probability: 'High' },
+    { category: 'Reputation', risk: 'ESG ডিসক্লোজার মানদণ্ড', impact: 'Low', probability: 'Medium' },
+  ];
+
+  // PO হেলথ স্ট্যাটাস ডেটা (অপরিবর্তিত)
+  const poStatuses = [
+    { label: 'PO-01: Stable', desc: 'এই অর্গানাইজেশনটি জলবায়ু ঝুঁকি মোকাবিলায় শক্তিশালী অবস্থানে আছে।' },
+    { label: 'PO-02: At Risk', desc: 'উপকূলীয় অঞ্চলে অবস্থিত হওয়ায় এই PO-টি উচ্চ ঝুঁকিতে রয়েছে।' },
+    { label: 'PO-03: Transitioning', desc: 'বর্তমানে গ্রিন এনার্জি এডাপ্টেশন প্রসেসের মধ্য দিয়ে যাচ্ছে।' },
+    { label: 'PO-04: Leader', desc: 'ESG কমপ্লায়েন্স এবং সাস্টেইনেবিলিটিতে সেরা পারফরম্যান্স।' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans pb-12 transition-all duration-500">
+      {/* Top Professional Profile Bar */}
+      <div className="bg-slate-900 text-white px-6 py-3 border-b border-slate-700 shadow-md">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-3">
+            <div className="bg-blue-600 p-2 rounded-full shadow-inner border border-blue-400/20">
+              <User className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h2 className="text-sm font-black leading-none tracking-wide uppercase">{userProfile.name}</h2>
+              <p className="text-[10px] text-blue-400 mt-1 font-bold uppercase tracking-widest">{userProfile.designation}, {userProfile.organization}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-[11px] text-slate-400 font-medium">
+            <span className="flex items-center gap-1.5"><ShieldCheck className="w-3 h-3 text-green-500" /> SCR Expert Panel</span>
+            <span className="h-4 w-px bg-slate-700"></span>
+            <span className="uppercase tracking-tighter text-slate-300">{userProfile.specialty}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Header */}
+      <header className="max-w-7xl mx-auto px-4 md:px-8 mt-8 mb-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h1 className="text-3xl font-black text-slate-800 tracking-tight">PKSF Climate Risk Dashboard</h1>
+            <div className="flex items-center gap-2 mt-1">
+              <div className="h-2 w-2 bg-green-500 rounded-full animate-pulse"></div>
+              <p className="text-slate-500 text-sm font-medium">Sustainability & Climate Risk (SCR) Assessment Tool</p>
+            </div>
+          </div>
+          <div className="flex gap-2 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200">
+            <button 
+              onClick={() => setActiveTab('summary')}
+              className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'summary' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-600 hover:bg-gray-100'}`}
+            >
+              সারাংশ
+            </button>
+            <button 
+              onClick={() => setActiveTab('analysis')}
+              className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'analysis' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-600 hover:bg-gray-100'}`}
+            >
+              বিস্তারিত বিশ্লেষণ
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 md:px-8">
+        
+        {/* Tab 1: Summary View */}
+        {activeTab === 'summary' && (
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            {/* KPI Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              <StatCard title="মোট পার্টনার অর্গানাইজেশন" value="২০০+" sub="সারা বাংলাদেশ" icon={<MapPin className="text-blue-600" />} />
+              <StatCard title="High Risk POs" value="৪৫" sub="উপকূলীয় এবং হাওর অঞ্চল" icon={<AlertTriangle className="text-red-500" />} color="border-l-red-500" />
+              <StatCard title="Transition Progress" value="৬২%" sub="সোলার রিকশা ও গ্রিন প্রজেক্ট" icon={<Zap className="text-yellow-500" />} />
+              <StatCard title="Climate Resilience" value="High" sub="এডাপ্টেশন রেটিং" icon={<ShieldCheck className="text-green-500" />} />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Physical Risk Section */}
+              <div className="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <div className="flex items-center justify-between mb-8">
+                  <h3 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <BarChart3 className="text-blue-600" /> Physical Risk Exposure (ভৌগোলিক ঝুঁকি)
+                  </h3>
+                  <button className="text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors">
+                    <Download className="w-5 h-5" />
+                  </button>
+                </div>
+                
+                <div className="space-y-7">
+                  {physicalRisks.map((risk, index) => (
+                    <div key={index} className="group">
+                      <div className="flex justify-between mb-2">
+                        <span className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                          <span className="p-1.5 bg-gray-50 rounded-md group-hover:bg-blue-50 transition-colors">{risk.icon}</span> 
+                          {risk.name}
+                        </span>
+                        <span className="text-sm font-black text-slate-900">{risk.level}%</span>
+                      </div>
+                      <div className="w-full bg-gray-100 rounded-full h-3">
+                        <div 
+                          className={`${risk.color} h-3 rounded-full transition-all duration-1000 ease-out shadow-sm`} 
+                          style={{ width: `${risk.level}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-10 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
+                  <p className="text-sm text-blue-800 leading-relaxed font-medium">
+                    <span className="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded mr-2 uppercase">Expert Insight</span>
+                    SCR অ্যানালাইসিস অনুযায়ী, জলবায়ু পরিবর্তনের প্রভাবে ২০২৬ সালে উপকূলীয় PO-গুলোর লবণাক্ততা ঝুঁকি ১০% বৃদ্ধি পাওয়ার সম্ভাবনা রয়েছে।
+                  </p>
+                </div>
+              </div>
+
+              {/* Transition Risk Section */}
+              <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h3 className="text-xl font-bold text-slate-800 mb-8 flex items-center gap-2">
+                  <TrendingUp className="text-purple-600" /> Transition Risk (পরিবর্তন ঝুঁকি)
+                </h3>
+                <div className="space-y-4">
+                  {transitionRisks.map((item, i) => (
+                    <div key={i} className="p-4 border border-slate-100 rounded-2xl hover:border-blue-200 hover:shadow-md transition-all cursor-pointer bg-slate-50/30">
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{item.category}</span>
+                        <span className={`text-[10px] px-2.5 py-1 rounded-lg font-bold ${
+                          item.impact === 'High' ? 'bg-red-100 text-red-600' : 'bg-yellow-100 text-yellow-600'
+                        }`}>
+                          {item.impact} Impact
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-slate-800 mb-3">{item.risk}</p>
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                          <div className={`h-full rounded-full ${item.probability === 'High' ? 'w-full bg-red-400' : 'w-1/2 bg-yellow-400'}`}></div>
+                        </div>
+                        <span className="text-[10px] font-bold text-slate-500">{item.probability} Probability</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                <button 
+                  onClick={() => setActiveTab('analysis')}
+                  className="w-full mt-8 py-4 border-2 border-dashed border-slate-200 rounded-2xl text-slate-400 text-sm font-bold hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all flex items-center justify-center gap-2 group"
+                >
+                  বিস্তারিত ম্যাট্রিক্স দেখুন <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 2: Detailed Analysis View */}
+        {activeTab === 'analysis' && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-500 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+            <h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+              <BarChart3 className="text-blue-600" /> বিস্তারিত রিস্ক ম্যাট্রিক্স ও বিশ্লেষণ
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-100">
+                    <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">রিস্ক ফ্যাক্টর</th>
+                    <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">বর্তমান অবস্থা</th>
+                    <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">২০২৬ প্রজেকশন</th>
+                    <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">প্রস্তাবিত পদক্ষেপ</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-50">
+                  <TableRow label="Coastal Flooding" status="High" trend="Increasing" action="Resilient Infrastructure" />
+                  <TableRow label="Carbon Policy" status="Medium" trend="Stable" action="Tax Strategy Prep" />
+                  <TableRow label="Green Finance" status="Low Risk" trend="Improving" action="Fund Allocation" />
+                  <TableRow label="Supply Chain" status="High" trend="Volatile" action="Logistics Diversification" />
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="p-6 bg-slate-900 rounded-2xl text-white">
+                <h4 className="font-bold mb-4 flex items-center gap-2"><Zap className="text-yellow-400 w-4 h-4" /> ট্রানজিশন স্ট্র্যাটেজি</h4>
+                <p className="text-sm text-slate-400 leading-relaxed italic">
+                  "PKSF-এর সোলার অটো-রিকশা প্রজেক্টটি কার্বন এমিশন বছরে প্রায় ১৫% কমিয়ে আনতে সক্ষম হবে, যা আমাদের গ্রিন বন্ড রেটিং উন্নত করবে।"
+                </p>
+              </div>
+              <div className="p-6 bg-blue-600 rounded-2xl text-white">
+                <h4 className="font-bold mb-4 flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> কমপ্লায়েন্স আপডেট</h4>
+                <p className="text-sm text-blue-100 leading-relaxed">
+                  আন্তর্জাতিক ডোনারদের জন্য TCFD এবং IFRS S2 রিপোর্টিং ফ্রেমওয়ার্ক বাস্তবায়নের কাজ ৬০% সম্পন্ন হয়েছে।
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Action & Status Section */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-slate-900 text-white p-8 rounded-3xl shadow-xl border border-slate-800">
+            <h4 className="text-xl font-bold mb-6 flex items-center gap-2">
+              <Zap className="text-blue-400" /> SCR Specialist Insights
+            </h4>
+            <ul className="space-y-4 text-slate-400 text-sm">
+              <InsightItem text="PKSF-এর সকল PO-কে TCFD ফ্রেমওয়ার্ক অনুযায়ী রিপোর্টিং শিখতে হবে।" />
+              <InsightItem text="উপকূলীয় অঞ্চলের জন্য লবণাক্ততা সহিষ্ণু কৃষি উদ্যোগে সবুজ অর্থায়ন বৃদ্ধি করা।" />
+              <InsightItem text="গ্রামীণ দরিদ্র জনগোষ্ঠীর জন্য জলবায়ু বীমা (Climate Insurance) পলিসি প্রবর্তন।" />
+              <InsightItem text="PO-দের মাধ্যমে জলবায়ু ঝুঁকি প্রশমন ও অভিযোজন সক্ষমতা শক্তিশালীকরণ।" />
+              <InsightItem text="আইএসএসবি (ISSB) মানদণ্ড অনুযায়ী ডেটাবেস আপডেট করা জরুরি।" />
+            </ul>
+          </div>
+
+          <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative overflow-hidden">
+            <h4 className="text-lg font-bold text-slate-800 mb-6">পার্টনার অর্গানাইজেশন (PO) হেলথ স্ট্যাটাস</h4>
+            <div className="flex flex-wrap gap-3">
+              {poStatuses.map((status, idx) => (
+                <button 
+                  key={idx} 
+                  onClick={() => setSelectedStatus(idx)}
+                  className={`text-xs px-4 py-2.5 rounded-xl font-bold border transition-all duration-300 flex items-center gap-2 ${
+                    selectedStatus === idx 
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-lg scale-105' 
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-blue-400 hover:text-blue-600'
+                  }`}
+                >
+                  {status.label}
+                  <ChevronRight className={`w-3 h-3 transition-transform ${selectedStatus === idx ? 'rotate-90' : ''}`} />
+                </button>
+              ))}
+            </div>
+
+            {/* Interactive Status Description */}
+            <div className="mt-6 min-h-[80px]">
+              {selectedStatus !== null ? (
+                <div className="p-4 bg-blue-50 rounded-2xl border border-blue-100 animate-in zoom-in-95 duration-300">
+                  <p className="text-sm font-bold text-blue-800 mb-1">বিস্তারিত তথ্য:</p>
+                  <p className="text-sm text-blue-600">{poStatuses[selectedStatus].desc}</p>
+                </div>
+              ) : (
+                <div className="p-4 bg-gray-50 rounded-2xl border border-dashed border-gray-200 flex items-center justify-center">
+                  <p className="text-sm text-gray-400 italic">একটি স্ট্যাটাস সিলেক্ট করুন বিস্তারিত জানতে</p>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-8 flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+              <p>Last Sync: 27 April 2026</p>
+              <div className="flex items-center gap-1.5">
+                <span className="h-2 w-2 bg-green-500 rounded-full animate-ping"></span>
+                Cloud Connected
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer className="max-w-7xl mx-auto mt-16 text-center">
+        <div className="h-px w-24 bg-slate-200 mx-auto mb-6"></div>
+        <p className="text-slate-400 text-xs font-medium uppercase tracking-widest">
+          Authored by {userProfile.name} | Strategic Climate Resilience Dashboard
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+const StatCard = ({ title, value, sub, icon, color = "border-l-blue-500" }) => (
+  <div className={`bg-white p-7 rounded-3xl shadow-sm border border-gray-100 border-l-[6px] ${color} transition-all hover:shadow-xl hover:-translate-y-1 cursor-default group`}>
+    <div className="flex items-start justify-between">
+      <div>
+        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{title}</p>
+        <h4 className="text-3xl font-black text-slate-800 mb-1 group-hover:text-blue-600 transition-colors">{value}</h4>
+        <p className="text-xs font-medium text-slate-500">{sub}</p>
+      </div>
+      <div className="bg-slate-50 p-3 rounded-2xl group-hover:bg-blue-50 transition-colors">
+        {icon}
+      </div>
+    </div>
+  </div>
+);
+
+const TableRow = ({ label, status, trend, action }) => (
+  <tr className="hover:bg-blue-50/30 transition-colors group">
+    <td className="p-4 text-sm font-bold text-slate-700">{label}</td>
+    <td className="p-4 text-sm">
+      <span className={`px-2.5 py-1 rounded-md text-[10px] font-black uppercase ${
+        status === 'High' ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'
+      }`}>{status}</span>
+    </td>
+    <td className="p-4 text-sm font-medium text-slate-600">{trend}</td>
+    <td className="p-4 text-sm font-bold text-blue-600">{action}</td>
+  </tr>
+);
+
+const InsightItem = ({ text }) => (
+  <li className="flex items-start gap-3 group">
+    <div className="mt-1.5 bg-blue-500 h-2 w-2 rounded-full shrink-0 group-hover:scale-150 transition-transform"></div>
+    <span className="group-hover:text-white transition-colors">{text}</span>
+  </li>
+);
+
+export default App;
